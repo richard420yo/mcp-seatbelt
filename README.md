@@ -7,7 +7,14 @@ Start point, most recent point, last verified. When something is wrong,
 the system shows it and holds — `NEEDS_MORE_INFORMATION` — instead of
 guessing or actuating.
 
-## Quickstart (under 5 minutes)
+## Quickstart
+
+Install first:
+
+```bash
+pip install git+https://github.com/richard420yo/mcp-seatbelt
+```
+ (under 5 minutes)
 
 ```python
 from mcp_seatbelt import data_guard
