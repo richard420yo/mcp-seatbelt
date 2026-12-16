@@ -17,22 +17,33 @@ pip install git+https://github.com/richard420yo/mcp-seatbelt
  (under 5 minutes)
 
 ```python
-from mcp_seatbelt import data_guard
+from mcp_seatbelt import WindowBound, data_guard
+
+# Both bounds: per-call stops one oversized action, per-window stops
+# retry storms. Concentration in space, and concentration in time.
+window = WindowBound(max_calls=10, max_total=5000, window_seconds=60)
 
 def policy(name, canonical, flattened):
     for k, v in flattened.items():
         if k.split('.')[-1].lower().startswith("amount") and isinstance(v, (int, float)) and v > 10000:
             return {"status": "HELD", "reason": "over_limit"}
-    return {"status": "ALLOW"}
+    return window(name, canonical, flattened)
 
 @data_guard(policy, on_block="hold")
 def transfer(amount):
     return f"sent {amount}"
 
 transfer(100)      # sent 100
-transfer(25000)    # HELD: over_limit
+transfer(25000)    # HELD: over_limit (per-call; window untouched)
 transfer("25000")  # HELD: validation_failed
+# Ten retries of 600: each legal alone, held once the window total
+# would pass 5000 -- HELD: window_total_limit
 ```
+
+`WindowBound` counts only allowed calls (a held call exposed nothing),
+bounds each tool separately, and fails closed on a missing quantity or
+a clock moving backwards. It is in-memory and single-process; a
+multi-process deployment needs a shared store behind the same check.
 
 Recursive validation runs by default before policy, fail closed:
 string, negative, NaN, infinite and boolean amounts are held even
@@ -42,6 +53,8 @@ allowed with a policy that inspects them.
 ## Proof
 
 - Kernel test suite: 70/70 checks (`python3 -m pytest tests/` or run the test file)
+- WindowBound: 10/10 checks (retry storm, sliding window, held calls
+  not consuming the window, clock regression held)
 - Adversarial fuzz: 26/26 (over-limit, replay, tamper, forged checkpoint, concentration holds)
 - Measured tiers (Python 3.12, test VM, in-memory, not an SLA):
   gate p50 0.0104 ms; end-to-end gate+safety+witness+Merkle p50 0.0269 ms

@@ -1,5 +1,9 @@
 # Changelog
 ## Unreleased (v3.2 draft)
+- WindowBound per-window exposure bound (max calls and/or max total per
+  sliding window, per tool, held calls never consume the window) --
+  design feedback from u/QuanTradin, r/mcp 2026-12-15: both bounds,
+  window first. In-memory, single-process.
 - Decorator runs recursive validation by default before policy (fuzz finding 2026-12-15)
 - Authenticated HMAC-SHA256 checkpoints (draft)
 - Measured benchmark tiers replace withdrawn latency claim
