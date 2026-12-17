@@ -1,0 +1,12 @@
+$ python3 test_kernel_v31.py
+70/70 checks passed (probes count as pass = observed)
+$ python3 test_safety_core.py
+TOTAL3 45/45 checks passed
+$ python3 check_archived_fixtures.py .
+MISSING tqgm_dataguard_scientific_preprint.pdf
+MISSING decoded_space_data_guard_v3_public_suite.zip
+MISSING live_feeds_witness.jsonl
+MISSING corroborated_buoys_witness.jsonl
+MISSING corroborated_buoys.db
+0/5 archived artifacts present
+fixture_exit=1 (archived v3 files not bundled; checker names exact filenames)
