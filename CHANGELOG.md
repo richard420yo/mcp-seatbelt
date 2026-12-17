@@ -1,5 +1,5 @@
 # Changelog
-## Unreleased (0.3.3.dev0, GitHub main only -- not on PyPI yet)
+## 0.3.3 (2026-12-16)
 - Thin stdio MCP server wrapper (mcp-seatbelt-server / python -m mcp_seatbelt.server): gated demo tools transfer_demo + seatbelt_status, no real side effects
 ## 0.3.2 (2026-12-16)
 - Release version for PyPI packaging (published to PyPI 2026-12-16)
