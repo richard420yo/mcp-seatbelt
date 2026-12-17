@@ -4,12 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-seatbelt"
-version = "0.3.2"
+version = "0.3.3.dev0"
 description = "Deterministic guardrails for AI agents and MCP tool execution"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT OR Apache-2.0"}
 authors = [{name = "Decoded Space LLC"}]
+
+[project.scripts]
+mcp-seatbelt-server = "mcp_seatbelt.server:main"
 
 [tool.setuptools]
 packages = ["mcp_seatbelt"]

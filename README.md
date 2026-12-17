@@ -3,6 +3,10 @@
 Deterministic guardrails for AI agents and MCP tool execution.
 Replace the watcher model with physical laws.
 
+Decoded Space (Python) mcp-seatbelt -- a deterministic gate library
+plus a thin stdio MCP server wrapper. Not affiliated with other
+projects of the same name.
+
 Start point, most recent point, last verified. When something is wrong,
 the system shows it and holds — `NEEDS_MORE_INFORMATION` — instead of
 guessing or actuating.
@@ -15,7 +19,9 @@ Install first (under 5 minutes):
 pip install mcp-seatbelt
 ```
 
-Until the PyPI release is live, install from GitHub instead:
+PyPI 0.3.2 is the library. The MCP server wrapper below is on
+GitHub main (0.3.3.dev0) and not on PyPI yet; install from GitHub
+for the server:
 
 ```bash
 pip install git+https://github.com/richard420yo/mcp-seatbelt
@@ -55,9 +61,30 @@ string, negative, NaN, infinite and boolean amounts are held even
 with a simple policy. Bare `*args` are rejected unless explicitly
 allowed with a policy that inspects them.
 
+## MCP server (stdio, demo tools)
+
+```bash
+pip install git+https://github.com/richard420yo/mcp-seatbelt
+mcp-seatbelt-server        # or: python -m mcp_seatbelt.server
+```
+
+MCP client config example:
+
+```json
+{"mcpServers": {"mcp-seatbelt": {"command": "mcp-seatbelt-server"}}}
+```
+
+Tools: `transfer_demo` (gated demo, no real money -- per-call limit
+10000, per-window 10 calls / 5000 total per 60s, invalid or
+retry-storm calls return HELD and do not execute) and
+`seatbelt_status`. In-memory, single-process. This wrapper shows
+the gate in front of tool execution; wire your own tools behind
+`data_guard` in the library for real use.
+
 ## Proof
 
 - Kernel test suite: 70/70 checks (`python3 -m pytest tests/` or run the test file)
+- MCP server wrapper: 4/4 checks (initialize, tools/list, gated HELD, stdio subprocess)
 - WindowBound: 10/10 checks (retry storm, sliding window, held calls
   not consuming the window, clock regression held)
 - Adversarial fuzz: 26/26 (over-limit, replay, tamper, forged checkpoint, concentration holds)
