@@ -1,4 +1,8 @@
 # Changelog
+
+## 0.3.6 (2026-12-17)
+- Server hardening: duplicate JSON keys rejected, batch/non-object input rejected cleanly, non-object arguments and schema mismatch HELD, errors no longer echo supplied names.
+
 ## 0.3.5 (2026-12-16)
 - ChronologyReceipts: hash-chained receipts for gated tool actions
   (payload hashed, never stored, pii_present_flag 0; start / most

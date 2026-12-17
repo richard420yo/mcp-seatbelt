@@ -78,11 +78,15 @@ def _text(payload):
     return {"content": [{"type": "text", "text": json.dumps(payload)}], "isError": False}
 
 
-def handle_request(req: dict):
+def handle_request(req):
     """Handle one JSON-RPC request dict; return response dict or None."""
+    if not isinstance(req, dict):
+        return _error(None, -32600, "invalid request")
     method = req.get("method")
     id_ = req.get("id")
     params = req.get("params") or {}
+    if not isinstance(params, dict):
+        return _error(id_, -32602, "invalid params")
 
     if method == "initialize":
         return _result(id_, {
@@ -99,7 +103,11 @@ def handle_request(req: dict):
     if method == "tools/call":
         name = params.get("name")
         args = params.get("arguments") or {}
+        if not isinstance(args, dict):
+            return _result(id_, _text({"status": "HELD", "reason": "invalid_arguments"}))
         if name == "transfer_demo":
+            if set(args) - {"amount", "note"} or ("note" in args and not isinstance(args["note"], str)):
+                return _result(id_, _text({"status": "HELD", "reason": "schema_mismatch"}))
             if "amount" not in args:
                 return _result(id_, _text({"status": "HELD", "reason": "missing_amount"}))
             return _result(id_, _text(_transfer_demo(args["amount"], args.get("note", "demo"))))
@@ -112,10 +120,10 @@ def handle_request(req: dict):
                 "window": {"max_calls": 10, "max_total": 5000, "window_seconds": 60},
                 "boundaries": "in-memory, single-process; held calls do not consume the window",
             }))
-        return _error(id_, -32602, f"unknown tool: {name}")
+        return _error(id_, -32602, "unknown tool")
     if id_ is None:
         return None
-    return _error(id_, -32601, f"method not found: {method}")
+    return _error(id_, -32601, "method not found")
 
 
 def main(stdin=None, stdout=None) -> int:
@@ -126,8 +134,15 @@ def main(stdin=None, stdout=None) -> int:
         if not line:
             continue
         try:
-            req = json.loads(line)
-        except json.JSONDecodeError:
+            def no_duplicates(pairs):
+                obj = {}
+                for k, v in pairs:
+                    if k in obj:
+                        raise ValueError("duplicate key")
+                    obj[k] = v
+                return obj
+            req = json.loads(line, object_pairs_hook=no_duplicates)
+        except (json.JSONDecodeError, ValueError):
             stdout.write(json.dumps(_error(None, -32700, "parse error")) + "\n")
             stdout.flush()
             continue
