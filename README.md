@@ -68,6 +68,45 @@ internals beyond this bundle, TQGM (Thermodynamic Quantum Gradient
 Model) kernels, hallucination gate, Ed25519 licensing worker.
 Public code is HMAC-SHA256; Ed25519 + external KMS/HSM is extended.
 
+## License verification (offline)
+
+Decoded Space licenses are Ed25519-signed and can be verified offline,
+with no network call. Public key (DER SubjectPublicKeyInfo, base64):
+
+```text
+MCowBQYDK2VwAyEAaEmEEG6uCv39GNOx/qg1/epG1LiNv18eMpWuwmQ9asA=
+```
+
+To verify a license key:
+
+1. Base64-decode the license key and parse the JSON.
+2. Remove the `signature` field; base64-decode its value.
+3. Re-encode the remaining fields as compact JSON — separators `,` and
+   `:`, field order as issued (do **not** sort keys).
+4. Verify the Ed25519 signature over those UTF-8 bytes with the public
+   key above.
+
+```python
+import base64, json
+from cryptography.hazmat.primitives import serialization
+
+PUBLIC_KEY_B64 = "MCowBQYDK2VwAyEAaEmEEG6uCv39GNOx/qg1/epG1LiNv18eMpWuwmQ9asA="
+
+def verify_license(license_key: str) -> dict:
+    payload = json.loads(base64.b64decode(license_key))
+    signature = base64.b64decode(payload.pop("signature"))
+    message = json.dumps(payload, separators=(",", ":")).encode()
+    public_key = serialization.load_der_public_key(
+        base64.b64decode(PUBLIC_KEY_B64)
+    )
+    public_key.verify(signature, message)  # raises if invalid
+    return payload
+```
+
+A valid signature proves the license was issued by Decoded Space and
+has not been altered. Keep your license key private; this public key
+is safe to share.
+
 ## License
 
 Dual-licensed under MIT OR Apache-2.0, at your option.
