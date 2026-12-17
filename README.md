@@ -21,9 +21,8 @@ Install first (under 5 minutes):
 pip install mcp-seatbelt
 ```
 
-PyPI 0.3.4 includes the library and the thin stdio MCP server
-wrapper (`mcp-seatbelt-server`). Chronology receipts (below) are in
-GitHub main as 0.3.5.dev0, not yet on PyPI.
+PyPI 0.3.5 includes the library, chronology receipts (below), and
+the thin stdio MCP server wrapper (`mcp-seatbelt-server`).
 
 ```python
 from mcp_seatbelt import WindowBound, data_guard

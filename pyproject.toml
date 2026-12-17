@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-seatbelt"
-version = "0.3.5.dev0"
+version = "0.3.5"
 description = "Deterministic guardrails for AI agents and MCP tool execution"
 readme = "README.md"
 requires-python = ">=3.10"
