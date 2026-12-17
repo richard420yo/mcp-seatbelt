@@ -9,12 +9,17 @@ guessing or actuating.
 
 ## Quickstart
 
-Install first:
+Install first (under 5 minutes):
+
+```bash
+pip install mcp-seatbelt
+```
+
+Until the PyPI release is live, install from GitHub instead:
 
 ```bash
 pip install git+https://github.com/richard420yo/mcp-seatbelt
 ```
- (under 5 minutes)
 
 ```python
 from mcp_seatbelt import WindowBound, data_guard
