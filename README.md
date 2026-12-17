@@ -22,7 +22,8 @@ pip install mcp-seatbelt
 ```
 
 PyPI 0.3.4 includes the library and the thin stdio MCP server
-wrapper (`mcp-seatbelt-server`).
+wrapper (`mcp-seatbelt-server`). Chronology receipts (below) are in
+GitHub main as 0.3.5.dev0, not yet on PyPI.
 
 ```python
 from mcp_seatbelt import WindowBound, data_guard
@@ -58,6 +59,31 @@ string, negative, NaN, infinite and boolean amounts are held even
 with a simple policy. Bare `*args` are rejected unless explicitly
 allowed with a policy that inspects them.
 
+## Chronology receipts
+
+Every gated action can leave a hash-chained receipt: what was
+attempted, by whom, what the gate decided, in what order. The payload
+is hashed, never stored (`pii_present_flag` 0). Editing or reordering
+history breaks verification; tamper loses last-verified authority
+while the entries stay referenced.
+
+```python
+from mcp_seatbelt import ChronologyReceipts
+
+receipts = ChronologyReceipts()
+receipts.append("transfer", "agent", {"amount": 100}, verified=True)
+receipts.append("transfer", "agent", {"amount": 25000},
+                decision="HELD", reason="over_limit")
+receipts.verify()                            # True
+receipts.states()["last_verified"]["seq"]    # 0 -- held is referenced,
+                                             # never authority
+```
+
+In-memory, single-process. A hash chain is tamper-evident relative to
+a trusted head hash (`receipts.head`); anchor the head externally
+(timestamping, WORM, signing) for real audit. Receipts prove record
+integrity and order, not that an action was wise.
+
 ## MCP server (stdio, demo tools)
 
 ```bash
@@ -84,6 +110,9 @@ the gate in front of tool execution; wire your own tools behind
 - MCP server wrapper: 4/4 checks (initialize, tools/list, gated HELD, stdio subprocess)
 - WindowBound: 10/10 checks (retry storm, sliding window, held calls
   not consuming the window, clock regression held)
+- ChronologyReceipts: 11/11 checks (chain/states, payload hashed not
+  stored, tamper and reorder break verification, held never authority,
+  timestamp regression rejected)
 - Adversarial fuzz: 26/26 (over-limit, replay, tamper, forged checkpoint, concentration holds)
 - Measured tiers (Python 3.12, test VM, in-memory, not an SLA):
   gate p50 0.0104 ms; end-to-end gate+safety+witness+Merkle p50 0.0269 ms

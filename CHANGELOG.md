@@ -1,4 +1,11 @@
 # Changelog
+## 0.3.5.dev0 (unreleased)
+- ChronologyReceipts: hash-chained receipts for gated tool actions
+  (payload hashed, never stored, pii_present_flag 0; start / most
+  recent / last verified; held calls referenced, never authority;
+  tamper loses last-verified authority, integrity TAMPERED).
+  In-memory, single-process; anchor the head externally for audit.
+  Not yet on PyPI (0.3.4 is current there).
 ## 0.3.4 (2026-12-16)
 - README: mcp-name registry marker (io.github.richard420yo/mcp-seatbelt) for MCP registry ownership verification; no code changes
 ## 0.3.3 (2026-12-16)
