@@ -1,4 +1,6 @@
 # Changelog
+## 0.3.4 (2026-12-16)
+- README: mcp-name registry marker (io.github.richard420yo/mcp-seatbelt) for MCP registry ownership verification; no code changes
 ## 0.3.3 (2026-12-16)
 - Thin stdio MCP server wrapper (mcp-seatbelt-server / python -m mcp_seatbelt.server): gated demo tools transfer_demo + seatbelt_status, no real side effects
 ## 0.3.2 (2026-12-16)

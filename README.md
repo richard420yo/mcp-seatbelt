@@ -1,5 +1,7 @@
 # mcp-seatbelt
 
+<!-- mcp-name: io.github.richard420yo/mcp-seatbelt -->
+
 Deterministic guardrails for AI agents and MCP tool execution.
 Replace the watcher model with physical laws.
 
@@ -19,7 +21,7 @@ Install first (under 5 minutes):
 pip install mcp-seatbelt
 ```
 
-PyPI 0.3.3 includes the library and the thin stdio MCP server
+PyPI 0.3.4 includes the library and the thin stdio MCP server
 wrapper (`mcp-seatbelt-server`).
 
 ```python
