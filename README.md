@@ -9,6 +9,8 @@ Decoded Space (Python) mcp-seatbelt -- a deterministic gate library
 plus a thin stdio MCP server wrapper. Not affiliated with other
 projects of the same name.
 
+[![richard420yo/mcp-seatbelt MCP server](https://glama.ai/mcp/servers/richard420yo/mcp-seatbelt/badges/score.svg)](https://glama.ai/mcp/servers/richard420yo/mcp-seatbelt)
+
 Start point, most recent point, last verified. When something is wrong,
 the system shows it and holds — `NEEDS_MORE_INFORMATION` — instead of
 guessing or actuating.
@@ -86,7 +88,7 @@ integrity and order, not that an action was wise.
 ## MCP server (stdio, demo tools)
 
 ```bash
-pip install git+https://github.com/richard420yo/mcp-seatbelt
+pip install mcp-seatbelt
 mcp-seatbelt-server        # or: python -m mcp_seatbelt.server
 ```
 
